@@ -12,6 +12,12 @@ In the Monome/Teletype i2c ecosystem (where it's sometimes also referred to as "
 
 To be really simplistic - the i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" which is to say they have a voltage flowing thru them (3.3v). Various command bytes and data are sent along these lines to control other devices.
 
+
+i2c specs define devices as either master or slave. However, since those terms are somewhat problematic, the Monome/Teletype i2c community uses the terms __Leader__ and __Follower__ are used instead.
+
+*need definition of how to assign a Leader
+
+
 ## what devices support i2c
 
 ```
@@ -31,11 +37,16 @@ ansible / midi
 telex txo (up to 8 devices)
 telex txi (up to 8 devices)
 just friends
-w/ (up to 4 devices)
+w/ (up to 4 devices)**
 er-301 (up to 3 devices)
 16n faderbank
 matrixarchate (up to 3 devices)
 crow 
+polyearthsea*
+
+* polyearthsea (on ansible, white whale, earthsea, or meadowphysics) responds to i2c
+
+** all w/ currently have the same i2c address, and all will all respond to every command if using more than one.
 
 ```
 
@@ -45,11 +56,19 @@ Some i2c devices provide power/voltage to the i2c bus and others do not. Teletyp
 
 To make this easier for users, "powered busboard" expanders have been made to help - also providing additional i2c connectors. These busboards take power from the eurorack rack power supply and add 3.3v to the i2c bus.
 
-The [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579) attaches directly to the back of the TT module. Other variations [attach to anisible](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114) or can sit in the back of your case.
+
+The [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579) attaches directly to the back of the TT module. Other variations [attach to anisible](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114) or can sit in the back of your case ([tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)).
 
 In some situations with many devices, a set of "pull-up" resistors are needed to help stabilize the i2c bus. Most of the powered busboards made by this community include 2.2K pull-ups. Unless you have a complicated setup, you probably won't need to worry too much about this.
 
 If you're using Teletype with just one or two other modules, you probably do not need a powered busboard. A [non-powered expander](https://llllllll.co/t/ii-bus-board/4911) will do just fine.
+
+Busboards:  
+* [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579)  
+* [anisible powered busboard](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114)  
+* [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
+* [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
+
 
 
 ## leader / follower
