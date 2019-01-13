@@ -5,7 +5,7 @@
 
 Some wikipedia for reference: i2c "is a synchronous, multi-master, multi-slave, packet switched, single-ended, serial computer bus invented in 1982." "A particular strength of i2c is the capability of a microcontroller to control a network of device chips with just two general-purpose I/O pins and software."
 
-In the Monome/Teletype i2c ecology, this system provides a way to send commands between modules. In some situations reducing many patch cable connections down to a single i2c cable hidden behind the module. For example... the ER-301 [http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Integration] can accept i2c commands on 100 different ports - so that's 100 cv controls over one cable!
+In the Monome/Teletype i2c ecology, this system provides a way to send commands between modules. In some situations reducing many patch cable connections down to a single i2c cable hidden behind the module. For example, the [ER-301](http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Integration) can accept i2c commands on 100 different ports - so that's 100 cv controls over one cable!
 
 ## how does it work
 
