@@ -15,9 +15,13 @@ To be really simplistic - the i2c bus consists of 3 lines - ground (GND), data (
 
 i2c specs define devices as either master or slave. However, since those terms are somewhat problematic, the Monome/Teletype i2c community uses the terms __Leader__ and __Follower__ are used instead.
 
-*need definition of how to assign a Leader
-
 ## leader / follower
+
+Questions:  
+* How do you define which module is leader?  
+* What happens if there are multiple leaders?  
+* Do I need to do anything to make a module a follower?
+
 
 
 
