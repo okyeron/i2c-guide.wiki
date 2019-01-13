@@ -17,6 +17,9 @@ i2c specs define devices as either master or slave. However, since those terms a
 
 *need definition of how to assign a Leader
 
+## leader / follower
+
+
 
 ## what devices support i2c
 
@@ -69,9 +72,6 @@ Busboards:
 * [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
 * [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
 
-
-
-## leader / follower
 
 
 ## cables
