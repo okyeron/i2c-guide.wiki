@@ -76,10 +76,10 @@ Busboards:
 
 ## cables
 
-https://llllllll.co/t/diy-i2c-cables/12833
-https://llllllll.co/t/source-for-tt-i2c-cable/9393
-https://llllllll.co/t/i2c-cable-purchase-advice/8154/7
-https://llllllll.co/t/i2c-cable-newbie-question/11051
+https://llllllll.co/t/diy-i2c-cables/12833  
+https://llllllll.co/t/source-for-tt-i2c-cable/9393  
+https://llllllll.co/t/i2c-cable-purchase-advice/8154/7  
+https://llllllll.co/t/i2c-cable-newbie-question/11051  
 
 
 ## Reference links:
