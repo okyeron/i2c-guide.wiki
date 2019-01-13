@@ -13,6 +13,7 @@ the i2c bus consists of 3 lines - ground data and clock. The data and clock line
 
 ## what devices support i2c
 
+```
 teletype
 white whale / original
 white whale / orca
@@ -35,8 +36,10 @@ faderbank
 matrixarchate (up to 3 devices)
 crow 
 
+```
+
 ## do I need a powered busboard?
-in the monome i2c "ecology", Teletype is the only module that directly provides power to the i2c bus.
+Teletype is the only module that directly provides power to the i2c bus.
 
 
 ## leader / follower
