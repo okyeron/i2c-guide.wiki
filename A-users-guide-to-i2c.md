@@ -10,7 +10,7 @@ In the Monome/Teletype i2c ecosystem (where it's sometimes also referred to as "
 
 ## how does it work
 
-The i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" which is to say they have a voltage flowing thru them (3.3v). Various command bytes and data are sent along these lines to control other devices.
+To be really simplistic - the i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" which is to say they have a voltage flowing thru them (3.3v). Various command bytes and data are sent along these lines to control other devices.
 
 ## what devices support i2c
 
@@ -33,26 +33,42 @@ telex txi (up to 8 devices)
 just friends
 w/ (up to 4 devices)
 er-301 (up to 3 devices)
-faderbank
+16n faderbank
 matrixarchate (up to 3 devices)
 crow 
 
 ```
 
 ## do I need a powered busboard?
-Teletype is the only module that directly provides power to the i2c bus.
+
+Some i2c devices provide power/voltage to the i2c bus and others do not. Teletype is the only monome module that directly provides power to the i2c bus. So if you're using other modules aside from Teletype, then you will need an external power source to make the i2c bus work.
+
+To make this easier for users, "powered busboard" expanders have been made to help - also providing additional i2c connectors. These busboards take power from the eurorack rack power supply and add 3.3v to the i2c bus.
+
+The [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579) attaches directly to the back of the TT module. Other variations [attach to anisible](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114) or can sit in the back of your case.
+
+In some situations with many devices, a set of "pull-up" resistors are needed to help stabilize the i2c bus. Most of the powered busboards made by this community include 2.2K pull-ups. Unless you have a complicated setup, you probably won't need to worry too much about this.
+
+If you're using Teletype with just one or two other modules, you probably do not need a powered busboard. A [non-powered expander](https://llllllll.co/t/ii-bus-board/4911) will do just fine.
 
 
 ## leader / follower
 
 
-Reference links:
+## cables
+
+https://llllllll.co/t/diy-i2c-cables/12833
+https://llllllll.co/t/source-for-tt-i2c-cable/9393
+https://llllllll.co/t/i2c-cable-purchase-advice/8154/7
+https://llllllll.co/t/i2c-cable-newbie-question/11051
+
+
+## Reference links:
 https://llllllll.co/t/i2c-questions-discussions/13624
 
 https://llllllll.co/t/teletype-i2c-protocol/13642 (development)
 
 https://forum.orthogonaldevices.com/t/nerdseq-i2c-er-301/2260/30 (ER-301/NerdSeq)
 
-https://llllllll.co/t/teletype-busboard/9579 ((TT Busboards)
 
 https://llllllll.co/t/telex-teletype-expanders/1379/476 (Telex)
