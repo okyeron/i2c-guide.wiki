@@ -28,7 +28,12 @@ Questions:
 ## what devices support i2c
 
 ```
+as leader:
 teletype
+polyearthsea
+16n faderbank
+
+as follower:
 white whale / original
 white whale / orca
 white whale / kria
@@ -46,7 +51,6 @@ telex txi (up to 8 devices)
 just friends
 w/ (up to 4 devices)**
 er-301 (up to 3 devices)
-16n faderbank
 matrixarchate (up to 3 devices)
 crow 
 polyearthsea*
