@@ -4,14 +4,15 @@ A growing number of devices are making use of the i2c protocol, so here's a simp
 
 ## what is i2c
 
+i2c is a communication protocol - it's a way for devices to talk to each other, like MIDI or USB.
+
 Some wikipedia for reference: i2c "is a synchronous, multi-master, multi-slave, packet switched, single-ended, serial computer bus invented in 1982." "A particular strength of i2c is the capability of a microcontroller to control a network of device chips with just two general-purpose I/O pins and software."
 
 In the Monome/Teletype i2c ecosystem (where it's sometimes also referred to as "ii"), i2c provides a convenient way to send commands/data between modules. In some situations reducing what could be many patch-cable connections down to a single i2c cable hidden behind the module. For example, the [ER-301](http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Integration) can accept i2c commands on 100 different ports - so that's 100 cv and 100 trigger controls over one cable!
 
 ## how does it work
 
-To be really simplistic - the i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" which is to say they have a voltage flowing thru them (3.3v). Various command bytes and data are sent along these lines to control other devices.
-
+To be really simplistic - the i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" via pull-up resistors. Communication happens by pulling the lines low. What this means is that the i2c bus needs two things to operate: pull-up resistors and a power source. Teletype includes both, but depending on your set up, or if you don't have a teletype you might need some additional hardware - see the hardware section below for more details.
 
 i2c specs define devices as either master or slave. However, since those terms are somewhat problematic, the Monome/Teletype i2c community uses the terms __Leader__ and __Follower__ are used instead.
 
@@ -19,9 +20,11 @@ i2c specs define devices as either master or slave. However, since those terms a
 
 Questions:  
 * How do you define which module is leader?  
+
+A leader is a device that initiates communication. A follower is a device that only responds when it gets a request from a leader. What this means is that typically a device that controls other devices (such as Teletype) will be the leader, and the devices it controls will be followers. In every setup there should be at least one leader.
+
 * What happens if there are multiple leaders?  
 * Do I need to do anything to make a module a follower?
-
 
 
 
@@ -43,7 +46,7 @@ ansible / levels
 ansible / cycles
 ansible / meadowphysics
 ansible / kria
-ansible / earthsea (eventually)
+ansible / earthsea
 ansible / tt expander (up to 4 devices)
 ansible / midi
 telex txo (up to 8 devices)
@@ -61,6 +64,8 @@ polyearthsea*
 
 ```
 
+## what hardware do i need?
+
 ## do I need a powered busboard?
 
 Some i2c devices provide power/voltage to the i2c bus and others do not. Teletype is the only monome module that directly provides power to the i2c bus. So if you're using other modules aside from Teletype, then you will need an external power source to make the i2c bus work.
@@ -76,7 +81,7 @@ If you're using Teletype with just one or two other modules, you probably do not
 
 Busboards:  
 * [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579)  
-* [anisible powered busboard](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114)  
+* [ansible powered busboard](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114)  
 * [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
 * [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
 
