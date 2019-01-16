@@ -1,5 +1,7 @@
 # A users guide to i2c modules/devices
 
+Prepared by okyeron, scanner_darkly and justmat
+
 A growing number of devices are making use of the i2c protocol, so here's a simplified users guide to help monome/modular/music people navigate this sometimes confusing space.
 
 ## what is i2c
