@@ -67,6 +67,9 @@ polyearthsea*
 
 ## what hardware do i need?
 
+At least 2 modules/devices that support i2c and one that supports being a leader (see above).
+
+
 ## do I need a powered busboard?
 
 Some i2c devices provide power/voltage to the i2c bus and others do not. Teletype is the only monome module that directly provides power to the i2c bus. So if you're using other modules aside from Teletype, then you will need an external power source to make the i2c bus work.
