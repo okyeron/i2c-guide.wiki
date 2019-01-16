@@ -20,11 +20,10 @@ i2c specs define devices as either master or slave. However, since those terms a
 
 ## leader / follower
 
+A leader is a device that initiates communication. A follower is a device that only responds when it gets a request from a leader. Typically this means a device that controls other devices (such as Teletype) will be the leader, and the devices it controls will be followers. Every setup should have at least one leader.
+
 Questions:  
 * How do you define which module is leader?  
-
-A leader is a device that initiates communication. A follower is a device that only responds when it gets a request from a leader. What this means is that typically a device that controls other devices (such as Teletype) will be the leader, and the devices it controls will be followers. In every setup there should be at least one leader.
-
 * What happens if there are multiple leaders?  
 * Do I need to do anything to make a module a follower?
 
