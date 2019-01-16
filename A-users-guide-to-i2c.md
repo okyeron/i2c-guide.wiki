@@ -69,6 +69,7 @@ polyearthsea*
 
 At least 2 modules/devices that support i2c and one that supports being a leader (see above).
 
+### examples:
 
 ## do I need a powered busboard?
 
