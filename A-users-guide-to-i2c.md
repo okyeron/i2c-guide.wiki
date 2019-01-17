@@ -22,47 +22,78 @@ i2c specs define devices as either master or slave. However, since those terms a
 
 A leader is a device that initiates communication. A follower is a device that only responds when it gets a request from a leader. Typically this means a device that controls other devices (such as Teletype) will be the leader, and the devices it controls will be followers. Every setup should have at least one leader.
 
+A leader typically sends commands and data to followers, but in some cases it can also get data _from _followers. A communication in this case is still initiated by the leader asking a follower to send the data it needs. When the follower receives the request it will respond by sending the data.
+
 Questions:  
 * How do you define which module is leader?  
+
+This is defined by the firmware. Most firmwares have a fixed role (Teletype is always a leader, for instance). Some firmwares have 2 different versions, one where it works as a leader and one where it works as a follower (16n faderbank). Polyearthsea is the only firmware right now that can be switched between leader/follower at any time.
+
+* Can a device be a leader AND a follower?
+
+The specification does allow this but this is currently not supported by any of the devices within the monome ecosystem (Polyearthsea can switch between being a leader and a follower but doesn't support being both at the same time).
+
 * What happens if there are multiple leaders?  
+
+Typically there should only be one leader in any i2c setup. The specification supports multi leader setups, however it's not currently officially supported by the monome ecosystem. In practice it should be okay to have multiple leaders as long as they don't use i2c at the same time. There are even reports of some setups working with multiple leaders sending at the same time (even to the same follower!) but be aware that this might cause freezing which would require a power cycle (it should not cause any physical damage however).
+
 * Do I need to do anything to make a module a follower?
 
+No! If it's running a firmware that works as a follower that's all you need. The only thing you might need to configure is the address.
 
+* How do followers know a leader is talking to them?
+
+Each firmware uses its own address, so when Teletype sends a command to meadowphysics it will send it to the address assigned to meadowphysics firmware. These addresses are chosen by developers who make sure each firmware gets a unique address. What happens when there are multiple devices connected all running the same firmware? An example of that would be a setup with 4 Telexo modules for instance. In this scenario you can give each Telexo a unique address by setting jumpers on the back of the module. 
+
+What happens if you connect 2 devices running the same firmware that doesn't support choosing a different address, like Just Friends or W/? The chances are they will both respond.
 
 ## what devices support i2c
 
 ```
-as leader:
-teletype
-polyearthsea
+monome teletype
+monome white whale
+monome meadowphysics
+monome earthsea
+monome ansible
+bpcmusic telexo
+bpcmusic telexi
+orthogonal devices er-301
+mannequins just friends
+mannequins w/
+sssrlabs matrixarchate
 16n faderbank
 
+confirmed planned:
+crow
+
+possibly:
+intellijel tetrapad
+xor electronics nerdseq
+```
+
+# what firmwares support i2c
+
+```
+as leader:
+teletype
+
 as follower:
-white whale / original
-white whale / orca
-white whale / kria
+white whale
+orca
+kria
 meadowphysics
 earthsea
-ansible / levels
-ansible / cycles
-ansible / meadowphysics
-ansible / kria
-ansible / earthsea
-ansible / tt expander (up to 4 devices)
-ansible / midi
+ansible (all apps, can also be used as a teletype expander with up to 4 devices)
 telex txo (up to 8 devices)
 telex txi (up to 8 devices)
 just friends
-w/ (up to 4 devices)**
+w/
 er-301 (up to 3 devices)
 matrixarchate (up to 3 devices)
-crow 
-polyearthsea*
 
-* polyearthsea (on ansible, white whale, earthsea, or meadowphysics) responds to i2c
-
-** all w/ currently have the same i2c address, and all will all respond to every command if using more than one.
-
+as either leader or follower:
+polyearthsea (can switch dynamically)
+16n faderbank (2 different firmware versions)
 ```
 
 ## what hardware do i need?
