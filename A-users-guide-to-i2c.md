@@ -41,6 +41,8 @@ Typically there should only be one leader in any i2c setup. The specification su
 
 No! If it's running a firmware that works as a follower that's all you need. The only thing you might need to configure is the address.
 
+Modules like the ER-301 may need some [configuration](http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Integration) to assign ports, etc.
+
 * How do followers know a leader is talking to them?
 
 Each firmware uses its own address, so when Teletype sends a command to meadowphysics it will send it to the address assigned to meadowphysics firmware. These addresses are chosen by developers who make sure each firmware gets a unique address. What happens when there are multiple devices connected all running the same firmware? An example of that would be a setup with 4 Telexo modules for instance. In this scenario you can give each Telexo a unique address by setting jumpers on the back of the module. 
