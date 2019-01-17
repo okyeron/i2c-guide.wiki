@@ -71,7 +71,7 @@ intellijel tetrapad
 xor electronics nerdseq
 ```
 
-# what firmwares support i2c
+## what firmwares support i2c
 
 ```
 as leader:
