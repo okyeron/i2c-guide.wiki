@@ -8,7 +8,7 @@ A growing number of devices are making use of the i2c protocol, so here's a simp
 
 i2c is a communication protocol - it's a way for devices to talk to each other, like MIDI or USB.
 
-Some wikipedia for reference: i2c "is a synchronous, multi-master, multi-slave, packet switched, single-ended, serial computer bus invented in 1982." "A particular strength of i2c is the capability of a microcontroller to control a network of device chips with just two general-purpose I/O pins and software."
+Some [wikipedia](https://en.wikipedia.org/wiki/I²C) for reference: i2c "is a synchronous, multi-master, multi-slave, packet switched, single-ended, serial computer bus invented in 1982." "A particular strength of i2c is the capability of a microcontroller to control a network of device chips with just two general-purpose I/O pins and software."
 
 In the Monome/Teletype i2c ecosystem (where it's sometimes also referred to as "ii"), i2c provides a convenient way to send commands/data between modules. In some situations reducing what could be many patch-cable connections down to a single i2c cable hidden behind the module. For example, the [ER-301](http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Integration) can accept i2c commands on 100 different ports - so that's 100 cv and 100 trigger controls over one cable!
 
