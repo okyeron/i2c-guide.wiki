@@ -106,10 +106,9 @@ At least 2 modules/devices that support i2c and one that supports being a leader
 
 ## do I need a powered busboard?
 
-Some i2c devices provide power/voltage to the i2c bus and others do not. Teletype is the only monome module that directly provides power to the i2c bus. So if you're using other modules aside from Teletype, then you will need an external power source to make the i2c bus work.
+Some i2c devices provide power/voltage (and pull-up resistors) to the i2c bus and others do not. Teletype is the only monome module that directly provides power to the i2c bus. So if you're using other modules aside from Teletype, then you will need an external power source to make the i2c bus work.
 
-To make this easier for users, "powered busboard" expanders have been made to help - also providing additional i2c connectors. These busboards take power from the eurorack rack power supply and add 3.3v to the i2c bus.
-
+To make this easier for users, "powered busboard" expanders have been made to help - which also provide additional i2c connectors. These busboards take power from the eurorack rack power supply and add 3.3v to the i2c bus.
 
 The [Teletype busboard](https://llllllll.co/t/teletype-busboard/9579) attaches directly to the back of the TT module. Other variations [attach to anisible](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114) or can sit in the back of your case ([tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)).
 
@@ -123,8 +122,6 @@ Busboards:
 * [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
 * [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
 
-
-
 ## cables
 
 https://llllllll.co/t/diy-i2c-cables/12833  
@@ -135,10 +132,6 @@ https://llllllll.co/t/i2c-cable-newbie-question/11051
 
 ## Reference links:
 https://llllllll.co/t/i2c-questions-discussions/13624
-
 https://llllllll.co/t/teletype-i2c-protocol/13642 (development)
-
 https://forum.orthogonaldevices.com/t/nerdseq-i2c-er-301/2260/30 (ER-301/NerdSeq)
-
-
 https://llllllll.co/t/telex-teletype-expanders/1379/476 (Telex)
