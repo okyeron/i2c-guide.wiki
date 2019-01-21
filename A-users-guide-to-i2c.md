@@ -1,6 +1,6 @@
 # A users guide to i2c modules/devices
 
-Prepared by okyeron, scanner_darkly and justmat
+Prepared by okyeron, scanner-darkly and justmat
 
 A growing number of devices are making use of the i2c protocol, so here's a simplified users guide to help monome/modular/music people navigate this sometimes confusing space.
 
@@ -64,22 +64,28 @@ mannequins just friends
 mannequins w/
 sssrlabs matrixarchate
 16n faderbank
+```
 
 confirmed planned:
+```
 crow
+```
 
 possibly:
+```
 intellijel tetrapad
 xor electronics nerdseq
 ```
 
 ## what firmwares support i2c
 
-```
 as leader:
+```
 teletype
+```
 
 as follower:
+```
 white whale
 orca
 kria
@@ -92,17 +98,33 @@ just friends
 w/
 er-301 (up to 3 devices)
 matrixarchate (up to 3 devices)
+```
 
 as either leader or follower:
+```
 polyearthsea (can switch dynamically)
 16n faderbank (2 different firmware versions)
 ```
 
 ## what <a name="hardware">hardware</a> do i need?
+This depends on your specific setup. First of all, you will need a device/firmware that acts as a leader (see the list above), and one or more devices that will act as followers. Most of the listed devices already have i2c pins installed, but in some cases (early revisions of monome trilogy modules) you might need to solder them yourself. It's easy to check - look for GND/SCL/SDA markings at the back of the module and see if there are pins next to them. Also, earlier revisions of er-301 require a manual mod - [check here for more information](http://wiki.orthogonaldevices.com/index.php/ER-301/Teletype_Connection_Rev7).
 
-At least 2 modules/devices that support i2c and one that supports being a leader (see above).
+In addition to a leader device and one or more follower devices you need something that will provide power and pull-up resistors for the i2c bus. Teletype provides both, but keep in mind that the earlier revisions (with green PCB) can only support 2-3 followers reliably, and if you get dropped connections or Teletype freezing when using i2c you might want to use a [powered busboard](#do I need a powered busboard?). You shouldn't need a powered busboard if you have a later revision Teletype (black PCB). You can still use it however as a splitter, just don't power it. If your setup doesn't involve a Teletype at all, you will need a powered busboard. 
+
+Finally, you will need some [cables](#cables).
 
 ### examples:
+
+This is a lot of technical information, but what can you actually do with i2c? Here are some examples of typical setups:
+
+- Teletype + monome trilogy: using Teletype for extra control of monome trilogy modules and features that are not available on standalone trilogy modules (such as external clocking for earthsea, for instance)
+- Teletype + ansible: same as above, but also using ansible as 4 extra trigger and 4 extra CV outputs for Teletype
+- Teletype + ER-301: sequencing and controlling ER-301 - not only you can avoid a cable mess but you can have control over a lot more parameters (up to 100 gate and 100 CV parameters)
+- 16n faderbank + ER-301: using faderbank as an external controller for ER-301
+- Teletype + TXi: having 4 extra knobs and 4 extra CV inputs for Teletype
+- Teletype + TXo: having 4 extra gate and CV outputs, and being able to generate envelopes/LFOs from Teletype, and using TXo as 4 synth voices (with control over waveform/attack/decay/volume)
+- Teletype + Just Friends: unlocking the ability to use Just Friends as a 6 voice synth
+- polyearthsea on monome trilogy or ansible + ER-301 / TXo / Just Friends: being able to bypass the limited number of outputs on monome trilogy/ansible modules by directly controlling up to 8 voices on ER-301 / TXo / JF.
 
 ## do I need a powered busboard?
 
@@ -122,6 +144,10 @@ Busboards:
 * [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
 * [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
 
+## what is TXb?
+
+TXb is a [powered busboard created by bpcmusic](https://store.bpcmusic.com/products/telexb?variant=5636058087455). It provides power and pull-up resistors for the i2c bus. Additionally, it serves as a minijack/i2c adapter - the main use case for this is to have the ability to connect 16n faderbank, but you could also use 2 TXb to connect i2c between different rows or cases (just remember to keep the distance short). You will need a stereo minijack cable. Be extra careful to not accidentally plug a regular CV into an i2c input - doing so can damage your modules!
+
 ## cables
 
 https://llllllll.co/t/diy-i2c-cables/12833  
@@ -129,6 +155,9 @@ https://llllllll.co/t/source-for-tt-i2c-cable/9393
 https://llllllll.co/t/i2c-cable-purchase-advice/8154/7  
 https://llllllll.co/t/i2c-cable-newbie-question/11051  
 
+## how do i connect everything?
+
+Make sure to always connect GND to GND, SCL to SCL and SDA to SDA! Also remember that on er-301 SCL and SDA are reversed, so double check you are connecting everything properly. It's best to keep connections short. On those modules where there are 2 pins for every line you can connect to either pin (or both). Such double pins are also convenient for daisy chaining devices - indeed, it's recommended to daisy chain rather than use a star configuration where possible. Try to keep all connections as short as possible for improved reliability. If you use TXb, remember not to hot plug the i2c/minijack cable (only connect with the case powered down), and avoid plugging a regular CV into the i2c inputs - doing so can damage your modules!! 
 
 ## Reference links:
 https://llllllll.co/t/i2c-questions-discussions/13624
