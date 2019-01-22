@@ -16,7 +16,7 @@ In the Monome/Teletype i2c ecosystem (where it's sometimes also referred to as "
 
 To be simplistic - the i2c bus consists of 3 lines - ground (GND), data (SDA) and clock (SCL). The data and clock lines are "pulled high" via pull-up resistors. Communication happens by pulling the lines low. What this means is that the i2c bus needs two things to operate: pull-up resistors and a power source. Teletype includes both, but depending on your set up, or if you don't have a Teletype you might need some additional hardware - see the [hardware](#hardware) section below for more details.
 
-i2c specs define devices as either master or slave. However, since those terms are somewhat problematic, the Monome/Teletype i2c community uses the terms __Leader__ and __Follower__ instead.
+i2c specs define devices as either master or slave. However, since those terms are somewhat problematic, the Monome/Teletype i2c community uses the terms __leader__ and __follower__ instead.
 
 ## leader / follower
 
