@@ -143,6 +143,7 @@ Busboards:
 * [ansible powered busboard](https://llllllll.co/t/polyphonic-earthsea-for-trilogy-ansible-and-er-301-just-friends-txo/17348/114)  
 * [tt-busboard-jr](https://github.com/okyeron/tt-busboard-jr)  
 * [ii busboard](https://llllllll.co/t/ii-bus-board/4911) (non-powered)
+* TXb
 
 ## what is TXb?
 
